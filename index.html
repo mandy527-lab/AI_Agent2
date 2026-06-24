@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="協助客服整理金流服務客訴案件的簡易 AI Agent 概念驗證" />
+    <title>金流服務客訴案件處理</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">
+        <span class="logo">金</span>
+        <span>金流服務客訴案件處理<small>AI Agent Concept Demo</small></span>
+      </a>
+      <span class="demo-label">Concept Demo</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <span class="eyebrow">AI × 客服 × 金流營運</span>
+        <h1>把客戶問題，整理成 <em>可以行動的案件。</em></h1>
+        <p>輸入客服收到的問題，Agent 會協助分類、判斷優先級，並產生跨部門處理建議。</p>
+      </section>
+
+      <section class="boundary">
+        <div>
+          <span>這個 Agent 會做</span>
+          <p>分類、摘要、建議與文件草擬</p>
+        </div>
+        <i></i>
+        <div>
+          <span>這個 Agent 不會做</span>
+          <p>核准交易、修改帳務或操作金流</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="input-card">
+          <div class="card-heading">
+            <span class="step">1</span>
+            <div>
+              <h2>輸入客戶問題</h2>
+              <p>貼上客服紀錄，不需整理格式</p>
+            </div>
+          </div>
+
+          <label for="caseInput">案件內容</label>
+          <textarea id="caseInput" placeholder="例如：客戶表示已經完成繳款，但額度還沒有恢復，現在無法繼續購物。交易編號 TXN-001。"></textarea>
+
+          <div class="examples">
+            <span>試試範例：</span>
+            <button data-example="payment">繳款後額度未恢復</button>
+            <button data-example="refund">退款後仍收到帳單</button>
+            <button data-example="duplicate">疑似重複扣款</button>
+          </div>
+
+          <button class="analyze-button" id="analyzeButton">
+            <span>✦</span> 開始分析
+          </button>
+          <p class="privacy">示範版不會儲存輸入內容，請勿輸入真實個資。</p>
+        </article>
+
+        <article class="result-card" id="resultCard">
+          <div class="empty-result" id="emptyResult">
+            <span class="empty-icon">✦</span>
+            <h2>等待分析案件</h2>
+            <p>Agent 的分析結果會顯示在這裡</p>
+          </div>
+
+          <div class="loading-result" id="loadingResult">
+            <span class="loader"></span>
+            <h2>正在整理案件...</h2>
+            <p id="loadingText">辨識問題類型</p>
+          </div>
+
+          <div class="analysis-result" id="analysisResult">
+            <div class="result-header">
+              <div>
+                <span class="result-label">分析完成</span>
+                <h2 id="resultTitle">額度同步異常</h2>
+              </div>
+              <span class="priority" id="priority">高優先</span>
+            </div>
+
+            <div class="summary-box">
+              <span>案件摘要</span>
+              <p id="summary"></p>
+            </div>
+
+            <div class="result-grid">
+              <div class="info-box">
+                <span>問題分類</span>
+                <strong id="category"></strong>
+              </div>
+              <div class="info-box">
+                <span>建議負責團隊</span>
+                <strong id="team"></strong>
+              </div>
+            </div>
+
+            <section class="result-section">
+              <h3>需要確認的資訊</h3>
+              <ul id="checklist"></ul>
+            </section>
+
+            <section class="result-section">
+              <h3>建議處理步驟</h3>
+              <ol id="actions"></ol>
+            </section>
+
+            <section class="result-section priority-guide">
+              <h3>優先級判斷</h3>
+              <div class="priority-list">
+                <span class="priority high">高優先：影響付款、額度、重複扣款</span>
+                <span class="priority medium">中優先：帳單、退款狀態需追蹤</span>
+                <span class="priority low">低優先：一般查詢或資料補件</span>
+              </div>
+            </section>
+
+            <div class="result-actions">
+              <button class="secondary-button" id="ticketButton">生成開發 Issue</button>
+              <button class="primary-button" id="replyButton">生成客服回覆</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="output-card" id="outputCard">
+        <div class="output-heading">
+          <div>
+            <span id="outputType">客服回覆草稿</span>
+            <h2>已整理成可直接編輯的內容</h2>
+          </div>
+          <button id="copyButton">複製內容</button>
+        </div>
+        <pre id="outputContent"></pre>
+        <p>請由客服或負責人員確認後再送出。</p>
+      </section>
+
+    </main>
+
+    <div class="toast" id="toast">✓ 已複製到剪貼簿</div>
+    <script src="./app.js"></script>
+  </body>
+</html>
